@@ -2,10 +2,11 @@
   "name": "next-prompt",
   "private": true,
   "version": "0.1.0",
-  "description": "OpenCode Desktop GUI plugin that predicts and suggests your next prompt in the composer.",
+  "description": "OpenCode plugin that predicts and suggests your next prompt in the composer.",
   "license": "MIT",
   "exports": {
-    "./gui-experimental": "./gui-experimental.cjs"
+    "./gui-experimental": "./gui-experimental.cjs",
+    "./tui": "./tui.js"
   },
   "dependencies": {
     "@opencode/plugin": "2.5.1"
