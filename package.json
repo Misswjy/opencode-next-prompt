@@ -5,11 +5,11 @@
   "description": "OpenCode plugin that predicts and suggests your next prompt in the composer.",
   "license": "MIT",
   "exports": {
-    "./gui-experimental": "./gui-experimental.cjs",
+    "./gui-experimental": "./plugin.toml",
     "./tui": "./tui.js"
   },
   "dependencies": {
-    "@opencode/plugin": "2.5.1"
+    "@opencode/plugin": "2.6.0"
   },
   "devDependencies": {
     "solid-js": "^1.9.0"

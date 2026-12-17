@@ -1,0 +1,8 @@
+id = "next-prompt"
+name = "Next Prompt"
+version = "0.1.0"
+contract = "1.21"
+description = "Predicts and suggests your next prompt in the composer."
+entry = "init.js"
+license = "MIT"
+capabilities = ["server-write"]
