@@ -9,7 +9,7 @@ OpenCode 的下一条提示词预测插件：主 Agent 完成回复后，在空�
 - 监听主会话 `session.execution.succeeded`，确认会话空闲且输入框可用后触发
 - 仅当输入框为空、已聚焦且没有弹窗/选择器时显示建议；切换会话、清空草稿不会重复触发模型调用
 - 使用当前回复所用的同一个模型（优先选择 `none` / `low` variant）生成建议，调用的是不带工具的文本生成接口，不会执行对话内容
-- 对生成结果做清洗：去掉包裹引号、限制 96 字符以内、过滤换行、代码块、`/ ! @` 开头及 `NONE`
+- 去掉建议外层引号。若返回空白、`NONE`、超过 96 个字符、包含换行或以代码围栏、`/ ! @` 开头，则改用本地追问
 - 建议显示在输入框的幽灵文本中，并附带快捷键提示
   - `Tab`：采纳建议，写入输入框
   - `Esc`：忽略建议
@@ -47,7 +47,7 @@ git clone https://github.com/Misswjy/opencode-next-prompt.git ~/.config/opencode
 
 1. 主会话执行成功后读取最新消息，确认末尾是匹配的 idle 标记和已完成的 assistant 回复
 2. 读取最后一条用户消息与最后一条 assistant 回复的文本部分
-3. 构造预测提示词，让模型以用户口吻预测下一条最可能发送的消息；只选择未解决问题的下一步，没有自然下一步时输出 `NONE`
+3. Desktop 与 TUI 共用 `prediction.js`，要求模型始终以用户口吻给出一句建议。优先接续未解决的问题；任务已完成时，围绕验证方法、使用示例或适用限制追问
 4. 通过 Desktop 的 `Composer.SetGhostText`（TUI 使用 placeholder）显示建议
 5. 用户按 `Tab` 采纳后写入输入框，或按 `Esc` 忽略
 
@@ -58,7 +58,7 @@ git clone https://github.com/Misswjy/opencode-next-prompt.git ~/.config/opencode
 - Desktop 依赖 OpenCode 2.6.0 的实验性 Psychoscript 插件契约（`contract = "1.21"`，`Composer.SetGhostText`、`Command` 等），TUI 依赖聚焦编辑器的 placeholder / 内容变更回调；OpenCode 升级后可能失效，需要跟随版本调整
 - 快捷键提示以纯文本 `[tab]` 附加在幽灵文本末尾，没有 Desktop 旧版那样的独立按键徽标
 - 建议来自独立的文本生成请求，会消耗一次模型调用
-- 生成失败或超时不会显示建议，失败后等待主 Agent 下一次完成再重试
+- 文本生成请求失败或返回无效内容时，使用本地追问“我该怎么验证这个结果？”或其英文版本，不额外调用模型。根据用户消息是否含汉字选择中文或英文，用户消息为空时参考助手回复
 
 ## License
 
