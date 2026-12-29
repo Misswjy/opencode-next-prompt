@@ -1,6 +1,12 @@
 const assert = require("node:assert/strict")
 const { test } = require("node:test")
-const { prediction, suggestion } = require("../prediction.js")
+const { prediction, suggestion } = require("../prediction.ts")
+
+test("共享模块显式导出 TUI 所需的两个函数", async () => {
+  const prompts = await import("../prediction.ts")
+  assert.equal(prompts.prediction, prediction)
+  assert.equal(prompts.suggestion, suggestion)
+})
 
 test("任务完成时仍要求模型给出一句追问", () => {
   const prompt = prediction("修复登录问题", "已修复，测试通过。")

@@ -1,5 +1,5 @@
 const plugin = require("@opencode/plugin")
-const { prediction, suggestion } = require("./prediction.js")
+const { prediction, suggestion } = require("./prediction.ts")
 
 const ACCEPT = "next-prompt.accept"
 const DISMISS = "next-prompt.dismiss"

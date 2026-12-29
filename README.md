@@ -47,7 +47,7 @@ git clone https://github.com/Misswjy/opencode-next-prompt.git ~/.config/opencode
 
 1. 主会话执行成功后读取最新消息，确认末尾是匹配的 idle 标记和已完成的 assistant 回复
 2. 读取最后一条用户消息与最后一条 assistant 回复的文本部分
-3. Desktop 与 TUI 共用 `prediction.js`，要求模型始终以用户口吻给出一句建议。优先接续未解决的问题；任务已完成时，围绕验证方法、使用示例或适用限制追问
+3. Desktop 与 TUI 共用 `prediction.ts`，要求模型始终以用户口吻给出一句建议。优先接续未解决的问题；任务已完成时，围绕验证方法、使用示例或适用限制追问
 4. 通过 Desktop 的 `Composer.SetGhostText`（TUI 使用 placeholder）显示建议
 5. 用户按 `Tab` 采纳后写入输入框，或按 `Esc` 忽略
 

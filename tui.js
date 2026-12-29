@@ -1,6 +1,6 @@
 import { Plugin } from "@opencode/plugin/tui"
 import { createEffect, createRoot, createSignal, onCleanup } from "solid-js"
-import { prediction, suggestion } from "./prediction.js"
+import { prediction, suggestion } from "./prediction.ts"
 
 const ACCEPT = "next-prompt.accept"
 const DISMISS = "next-prompt.dismiss"
